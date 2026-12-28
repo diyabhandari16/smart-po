@@ -1,0 +1,30 @@
+{
+  "name": "smart_po",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "PURCHASEORDERV4": {
+        "kind": "odata",
+        "model": "srv/external/PURCHASEORDERV4",
+        "credentials":{
+          "destination": "SBX_020_DB",
+          "path": "/sap/opu/odata4/sap/api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001/"
+        }
+      }
+    }
+  }
+}
