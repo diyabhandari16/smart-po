@@ -21,8 +21,10 @@
         "model": "srv/external/PURCHASEORDERV4",
         "credentials":{
           "destination": "SBX_020_DB",
-          "path": "/sap/opu/odata4/sap/api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001/"
+          "path": "/sap/opu/odata4/sap/api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001"
         }
+        ,"csrf": true,
+        "csrfInBatch": true
       }
     }
   }
