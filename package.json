@@ -1,7 +1,6 @@
 {
   "name": "smart_po",
   "version": "1.0.0",
-  "type": "module",
   "dependencies": {
     "@sap/cds": "^10",
     "@sap-cloud-sdk/connectivity": "^4",
