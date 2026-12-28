@@ -1,5 +1,25 @@
 using POService as service from '../../srv/po-service';
+
 annotate service.PurchaseOrders with @(
+    Common.SemanticKey : [PurchaseOrder],
+    UI.HeaderInfo : {
+        TypeName : 'Purchase Order',
+        TypeNamePlural : 'Purchase Orders',
+        Title : {
+            $Type : 'UI.DataField',
+            Value : PurchaseOrder
+        },
+        Description : {
+            $Type : 'UI.DataField',
+            Value : PurchaseOrderType
+        }
+    },
+    UI.SelectionFields : [
+        PurchaseOrder,
+        PurchaseOrderType,
+        Supplier,
+        CompanyCode
+    ],
     UI.FieldGroup #GeneratedGroup : {
         $Type : 'UI.FieldGroupType',
         Data : [
@@ -342,6 +362,13 @@ annotate service.PurchaseOrders with @(
             Label : 'General Information',
             Target : '@UI.FieldGroup#GeneratedGroup',
         },
+    ],
+    UI.Identification : [
+        {
+            $Type : 'UI.DataField',
+            Label : 'Purchase Order',
+            Value : PurchaseOrder,
+        }
     ],
     UI.LineItem : [
         {
