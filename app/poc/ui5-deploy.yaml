@@ -1,0 +1,17 @@
+specVersion: "4.0"
+metadata:
+  name: com.smartpo.purchaseorders.poc
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: ui5-task-zipper
+      afterTask: generateCachebusterInfo
+      configuration:
+        archiveName: comsmartpopurchaseorderspoc
+        relativePaths: true
+        additionalFiles:
+          - xs-app.json

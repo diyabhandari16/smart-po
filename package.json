@@ -2,25 +2,62 @@
   "name": "smart_po",
   "version": "1.0.0",
   "dependencies": {
-    "@sap/cds": "^10",
+    "@cap-js/hana": "^3.2.0",
     "@sap-cloud-sdk/connectivity": "^4",
     "@sap-cloud-sdk/http-client": "^4",
-    "@sap-cloud-sdk/resilience": "^4"
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^10",
+    "@sap/xssec": "^4.16.0"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10.2.2",
     "cds-plugin-ui5": "^0.17.0"
   },
   "scripts": {
     "start": "cds-serve",
     "start:local": "cds watch",
     "start:hybrid": "cds watch --profile hybrid",
-    "start:mock": "cds watch --with-mocks",
-    "watch-poc": "cds watch --open com.smartpo.purchaseorders.poc/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-poc": "cds watch --open com.smartpo.purchaseorders.poc/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "build": "cds build --production"
   },
   "private": true,
   "cds": {
     "requires": {
+      "db": {
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": "db/smartpo.sqlite"
+          }
+        },
+        "[production]": {
+          "kind": "hana"
+        }
+      },
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "alice",
+              "roles": [
+                "Approver",
+                "Viewer"
+              ]
+            },
+            "bob": {
+              "password": "bob",
+              "roles": [
+                "Viewer"
+              ]
+            }
+          }
+        },
+        "[production]": {
+          "kind": "xsuaa"
+        }
+      },
       "PURCHASEORDERV4": {
         "kind": "odata",
         "model": "srv/external/PURCHASEORDERV4",
@@ -31,9 +68,6 @@
         "csrf": true,
         "csrfInBatch": true
       }
-    },
-    "fiori": {
-      "lean_draft": true
     }
   },
   "workspaces": [
@@ -41,5 +75,19 @@
   ],
   "sapux": [
     "app/poc"
-  ]
+  ],
+  "description": "Welcome to your new CAP project.",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diyabhandari16/smart-po.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/diyabhandari16/smart-po/issues"
+  },
+  "homepage": "https://github.com/diyabhandari16/smart-po#readme"
 }

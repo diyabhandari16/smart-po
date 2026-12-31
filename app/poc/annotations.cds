@@ -1,401 +1,227 @@
 using POService as service from '../../srv/po-service';
 
+annotate service.PurchaseOrders with {
+  ApprovalStatus @(
+    title : 'Approval Status',
+    Common.ValueList : {
+      CollectionPath : 'ApprovalStatusVH',
+      Parameters : [
+        { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : ApprovalStatus, ValueListProperty : 'code' },
+        { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'text' }
+      ]
+    },
+    Common.ValueListWithFixedValues : true
+  );
+  ApprovalReason @title : 'Approval Reason';
+  ApprovedBy     @title : 'Last Decided By';
+  ApprovedAt     @title : 'Last Decided On';
+};
+
 annotate service.PurchaseOrders with @(
-    Common.SemanticKey : [PurchaseOrder],
-    UI.HeaderInfo : {
-        TypeName : 'Purchase Order',
-        TypeNamePlural : 'Purchase Orders',
-        Title : {
-            $Type : 'UI.DataField',
-            Value : PurchaseOrder
-        },
-        Description : {
-            $Type : 'UI.DataField',
-            Value : PurchaseOrderType
-        }
+
+  Common.Messages : null,
+  Common.SemanticKey : [PurchaseOrder],
+
+// ─── List Report (Dashboard) ────────────────────────────────────────────────
+
+  UI.SelectionFields : [
+    PurchaseOrder,
+    ApprovalStatus,
+    Supplier,
+    CompanyCode,
+    PurchaseOrderType
+  ],
+
+  UI.LineItem : [
+    { $Type : 'UI.DataField', Label : 'PO Number',       Value : PurchaseOrder },
+    { $Type : 'UI.DataField', Label : 'PO Type',         Value : PurchaseOrderType },
+    { $Type : 'UI.DataField', Label : 'PO Date',         Value : PurchaseOrderDate },
+    { $Type : 'UI.DataField', Label : 'Supplier',        Value : Supplier },
+    { $Type : 'UI.DataField', Label : 'Company Code',    Value : CompanyCode },
+    { $Type : 'UI.DataField', Label : 'Currency',        Value : DocumentCurrency },
+    { $Type : 'UI.DataField', Label : 'S/4 Status',      Value : PurchasingProcessingStatus },
+    {
+      $Type       : 'UI.DataField',
+      Label       : 'Approval Status',
+      Value       : ApprovalStatus,
+      Criticality : ApprovalStatusCriticality,
     },
-    UI.SelectionFields : [
-        PurchaseOrder,
-        PurchaseOrderType,
-        Supplier,
-        CompanyCode
-    ],
-    UI.FieldGroup #GeneratedGroup : {
-        $Type : 'UI.FieldGroupType',
-        Data : [
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchaseOrder',
-                Value : PurchaseOrder,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchaseOrderType',
-                Value : PurchaseOrderType,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchaseOrderSubtype',
-                Value : PurchaseOrderSubtype,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchasingDocumentOrigin',
-                Value : PurchasingDocumentOrigin,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchasingDocumentProcessCode',
-                Value : PurchasingDocumentProcessCode,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CreatedByUser',
-                Value : CreatedByUser,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CreationDate',
-                Value : CreationDate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchaseOrderDate',
-                Value : PurchaseOrderDate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'LastChangeDateTime',
-                Value : LastChangeDateTime,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ValidityStartDate',
-                Value : ValidityStartDate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ValidityEndDate',
-                Value : ValidityEndDate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'Language',
-                Value : Language,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchaseOrderDeletionCode',
-                Value : PurchaseOrderDeletionCode,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ReleaseIsNotCompleted',
-                Value : ReleaseIsNotCompleted,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchasingCompletenessStatus',
-                Value : PurchasingCompletenessStatus,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchasingProcessingStatus',
-                Value : PurchasingProcessingStatus,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurgReleaseSequenceStatus',
-                Value : PurgReleaseSequenceStatus,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ReleaseCode',
-                Value : ReleaseCode,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchasingReleaseStrategy',
-                Value : PurchasingReleaseStrategy,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurgReasonForDocCancellation',
-                Value : PurgReasonForDocCancellation,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CompanyCode',
-                Value : CompanyCode,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchasingOrganization',
-                Value : PurchasingOrganization,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchasingGroup',
-                Value : PurchasingGroup,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'Supplier',
-                Value : Supplier,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ManualSupplierAddressID',
-                Value : ManualSupplierAddressID,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'SupplierAddressID',
-                Value : SupplierAddressID,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'SupplierRespSalesPersonName',
-                Value : SupplierRespSalesPersonName,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'SupplierPhoneNumber',
-                Value : SupplierPhoneNumber,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'SupplyingSupplier',
-                Value : SupplyingSupplier,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'SupplyingPlant',
-                Value : SupplyingPlant,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'InvoicingParty',
-                Value : InvoicingParty,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'Customer',
-                Value : Customer,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurchaseContract',
-                Value : PurchaseContract,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'SupplierQuotationExternalID',
-                Value : SupplierQuotationExternalID,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'QuotationSubmissionDate',
-                Value : QuotationSubmissionDate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ItemNumberIntervalForSubItems',
-                Value : ItemNumberIntervalForSubItems,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PaymentTerms',
-                Value : PaymentTerms,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CashDiscount1Days',
-                Value : CashDiscount1Days,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CashDiscount2Days',
-                Value : CashDiscount2Days,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'NetPaymentDays',
-                Value : NetPaymentDays,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CashDiscount1Percent',
-                Value : CashDiscount1Percent,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CashDiscount2Percent',
-                Value : CashDiscount2Percent,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'DownPaymentType',
-                Value : DownPaymentType,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'DownPaymentPercentageOfTotAmt',
-                Value : DownPaymentPercentageOfTotAmt,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'DownPaymentAmount',
-                Value : DownPaymentAmount,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'DownPaymentDueDate',
-                Value : DownPaymentDueDate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'IncotermsClassification',
-                Value : IncotermsClassification,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'IncotermsTransferLocation',
-                Value : IncotermsTransferLocation,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'IncotermsVersion',
-                Value : IncotermsVersion,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'IncotermsLocation1',
-                Value : IncotermsLocation1,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'IncotermsLocation2',
-                Value : IncotermsLocation2,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'IsIntrastatReportingRelevant',
-                Value : IsIntrastatReportingRelevant,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'IsIntrastatReportingExcluded',
-                Value : IsIntrastatReportingExcluded,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CorrespncExternalReference',
-                Value : CorrespncExternalReference,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'CorrespncInternalReference',
-                Value : CorrespncInternalReference,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PricingDocument',
-                Value : PricingDocument,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PricingProcedure',
-                Value : PricingProcedure,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'DocumentCurrency',
-                Value : DocumentCurrency,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ExchangeRate',
-                Value : ExchangeRate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'ExchangeRateIsFixed',
-                Value : ExchangeRateIsFixed,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'TaxReturnCountry',
-                Value : TaxReturnCountry,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'VATRegistrationCountry',
-                Value : VATRegistrationCountry,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurgAggrgdProdCmplncSuplrSts',
-                Value : PurgAggrgdProdCmplncSuplrSts,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurgAggrgdProdMarketabilitySts',
-                Value : PurgAggrgdProdMarketabilitySts,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurgAggrgdSftyDataSheetStatus',
-                Value : PurgAggrgdSftyDataSheetStatus,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'PurgProdCmplncTotDngrsGoodsSts',
-                Value : PurgProdCmplncTotDngrsGoodsSts,
-            },
-        ],
+    { $Type : 'UI.DataField', Label : 'Reason',          Value : ApprovalReason },
+    { $Type : 'UI.DataField', Label : 'Decided By',      Value : ApprovedBy },
+  ],
+
+// ─── Object Page Header & Action Buttons (Top-Right) ────────────────────────
+
+  UI.HeaderInfo : {
+    TypeName       : 'Purchase Order',
+    TypeNamePlural : 'Purchase Orders',
+    Title          : { $Type : 'UI.DataField', Value : PurchaseOrder },
+    Description    : { $Type : 'UI.DataField', Value : CreatedByUser },
+  },
+
+  UI.Identification : [
+    {
+      $Type  : 'UI.DataFieldForAction',
+      Action : 'POService.approvePO',
+      Label  : 'Approve PO',
     },
-    UI.Facets : [
+    {
+      $Type  : 'UI.DataFieldForAction',
+      Action : 'POService.rejectPO',
+      Label  : 'Reject PO',
+    },
+  ],
+
+// ─── Object Page Tabs (Matches Screenshot Layout) ───────────────────────────
+
+  UI.Facets : [
+    {
+      $Type  : 'UI.CollectionFacet',
+      ID     : 'Overview',
+      Label  : 'Overview',
+      Facets : [
         {
-            $Type : 'UI.ReferenceFacet',
-            ID : 'GeneratedFacet1',
-            Label : 'General Information',
-            Target : '@UI.FieldGroup#GeneratedGroup',
+          $Type  : 'UI.ReferenceFacet',
+          ID     : 'PODetails',
+          Label  : 'PO Details',
+          Target : '@UI.FieldGroup#PODetails',
         },
+        {
+          $Type  : 'UI.ReferenceFacet',
+          ID     : 'VendorInfo',
+          Label  : 'Vendor Information',
+          Target : '@UI.FieldGroup#VendorInfo',
+        },
+      ],
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'POItems',
+      Label  : 'PO Items',
+      Target : '_PurchaseOrderItem/@UI.LineItem',
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'DeliveryStatus',
+      Label  : 'Delivery Status',
+      Target : '@UI.FieldGroup#DeliveryStatus',
+    },
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'ApprovalHistory',
+      Label  : 'Approval History',
+      Target : '_ApprovalHistory/@UI.LineItem',
+    },
+  ],
+
+  UI.FieldGroup #PODetails : {
+    $Type : 'UI.FieldGroupType',
+    Data  : [
+      { $Type : 'UI.DataField', Label : 'PO Number',       Value : PurchaseOrder },
+      { $Type : 'UI.DataField', Label : 'S/4 Status',      Value : PurchasingProcessingStatus },
+      { $Type : 'UI.DataField', Label : 'PO Date',         Value : PurchaseOrderDate },
+      {
+        $Type       : 'UI.DataField',
+        Label       : 'Approval Status',
+        Value       : ApprovalStatus,
+        Criticality : ApprovalStatusCriticality,
+      },
+      { $Type : 'UI.DataField', Label : 'Currency',        Value : DocumentCurrency },
+      { $Type : 'UI.DataField', Label : 'Created By',      Value : CreatedByUser },
+      { $Type : 'UI.DataField', Label : 'Approval Reason', Value : ApprovalReason },
+      { $Type : 'UI.DataField', Label : 'Last Decided By', Value : ApprovedBy },
     ],
-    UI.Identification : [
-        {
-            $Type : 'UI.DataField',
-            Label : 'Purchase Order',
-            Value : PurchaseOrder,
-        }
+  },
+
+  UI.FieldGroup #VendorInfo : {
+    $Type : 'UI.FieldGroupType',
+    Data  : [
+      { $Type : 'UI.DataField', Label : 'Vendor ID',        Value : Supplier },
+      { $Type : 'UI.DataField', Label : 'Contact Person',   Value : SupplierRespSalesPersonName },
+      { $Type : 'UI.DataField', Label : 'Phone',            Value : SupplierPhoneNumber },
+      { $Type : 'UI.DataField', Label : 'Address ID',       Value : SupplierAddressID },
+      { $Type : 'UI.DataField', Label : 'Company Code',     Value : CompanyCode },
+      { $Type : 'UI.DataField', Label : 'Purch. Org',       Value : PurchasingOrganization },
+      { $Type : 'UI.DataField', Label : 'Purch. Group',     Value : PurchasingGroup },
+      { $Type : 'UI.DataField', Label : 'Country',          Value : TaxReturnCountry },
     ],
-    UI.LineItem : [
-        {
-            $Type : 'UI.DataField',
-            Label : 'PurchaseOrder',
-            Value : PurchaseOrder,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'PurchaseOrderType',
-            Value : PurchaseOrderType,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'PurchaseOrderSubtype',
-            Value : PurchaseOrderSubtype,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'PurchasingDocumentOrigin',
-            Value : PurchasingDocumentOrigin,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'PurchasingDocumentProcessCode',
-            Value : PurchasingDocumentProcessCode,
-        },
+  },
+
+  UI.FieldGroup #DeliveryStatus : {
+    $Type : 'UI.FieldGroupType',
+    Data  : [
+      { $Type : 'UI.DataField', Label : 'Valid From',          Value : ValidityStartDate },
+      { $Type : 'UI.DataField', Label : 'Valid To',            Value : ValidityEndDate },
+      { $Type : 'UI.DataField', Label : 'Incoterms',           Value : IncotermsClassification },
+      { $Type : 'UI.DataField', Label : 'Incoterms Location',  Value : IncotermsTransferLocation },
+      { $Type : 'UI.DataField', Label : 'Payment Terms',       Value : PaymentTerms },
+      { $Type : 'UI.DataField', Label : 'Exchange Rate',       Value : ExchangeRate },
+      { $Type : 'UI.DataField', Label : 'Release Incomplete',  Value : ReleaseIsNotCompleted },
+      { $Type : 'UI.DataField', Label : 'Completeness Status', Value : PurchasingCompletenessStatus },
     ],
+  },
 );
 
+// ─── PO Items Table & Item Detail Page ──────────────────────────────────────
+
+annotate service.PurchaseOrderItem with @(
+  Common.Messages : null,
+
+  UI.LineItem : [
+    { $Type : 'UI.DataField', Label : 'Item No',     Value : PurchaseOrderItem },
+    { $Type : 'UI.DataField', Label : 'Material',    Value : Material },
+    { $Type : 'UI.DataField', Label : 'Description', Value : PurchaseOrderItemText },
+    { $Type : 'UI.DataField', Label : 'Quantity',    Value : OrderQuantity },
+    { $Type : 'UI.DataField', Label : 'UOM',         Value : PurchaseOrderQuantityUnit },
+    { $Type : 'UI.DataField', Label : 'Unit Price',  Value : NetPriceAmount },
+    { $Type : 'UI.DataField', Label : 'Currency',    Value : DocumentCurrency },
+    { $Type : 'UI.DataField', Label : 'Plant',       Value : Plant },
+    { $Type : 'UI.DataField', Label : 'Storage Loc', Value : StorageLocation },
+  ],
+
+  UI.HeaderInfo : {
+    TypeName       : 'PO Item',
+    TypeNamePlural : 'PO Items',
+    Title          : { $Type : 'UI.DataField', Value : PurchaseOrderItem },
+    Description    : { $Type : 'UI.DataField', Value : Material },
+  },
+
+  UI.Facets : [
+    {
+      $Type  : 'UI.ReferenceFacet',
+      ID     : 'ItemDetails',
+      Label  : 'Item Details',
+      Target : '@UI.FieldGroup#ItemDetails',
+    },
+  ],
+
+  UI.FieldGroup #ItemDetails : {
+    $Type : 'UI.FieldGroupType',
+    Data  : [
+      { $Type : 'UI.DataField', Label : 'Material',        Value : Material },
+      { $Type : 'UI.DataField', Label : 'Description',     Value : PurchaseOrderItemText },
+      { $Type : 'UI.DataField', Label : 'Plant',           Value : Plant },
+      { $Type : 'UI.DataField', Label : 'Storage Loc',     Value : StorageLocation },
+      { $Type : 'UI.DataField', Label : 'Quantity',        Value : OrderQuantity },
+      { $Type : 'UI.DataField', Label : 'UOM',             Value : PurchaseOrderQuantityUnit },
+      { $Type : 'UI.DataField', Label : 'Unit Price',      Value : NetPriceAmount },
+      { $Type : 'UI.DataField', Label : 'Currency',        Value : DocumentCurrency },
+      { $Type : 'UI.DataField', Label : 'Net Amount',      Value : NetAmount },
+      { $Type : 'UI.DataField', Label : 'Gross Amount',    Value : GrossAmount },
+      { $Type : 'UI.DataField', Label : 'GR Expected',     Value : GoodsReceiptIsExpected },
+      { $Type : 'UI.DataField', Label : 'Incoterms',       Value : IncotermsClassification },
+    ],
+  },
+);
+
+// ─── Approval History Table ─────────────────────────────────────────────────
+
+annotate service.ApprovalHistory with @(
+  UI.LineItem : [
+    { $Type : 'UI.DataField', Label : 'Changed On',      Value : changedAt },
+    { $Type : 'UI.DataField', Label : 'Changed By',      Value : changedBy },
+    { $Type : 'UI.DataField', Label : 'Previous Status', Value : previousStatus },
+    { $Type : 'UI.DataField', Label : 'New Status',      Value : newStatus },
+    { $Type : 'UI.DataField', Label : 'Reason',          Value : reason },
+  ]
+);

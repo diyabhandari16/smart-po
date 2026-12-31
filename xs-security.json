@@ -1,0 +1,44 @@
+{
+  "xsappname": "smart-po",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Viewer",
+      "description": "View Purchase Orders and approval status"
+    },
+    {
+      "name": "$XSAPPNAME.Approver",
+      "description": "Approve and Reject Purchase Orders"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "Read-only access to Smart PO",
+      "scope-references": ["$XSAPPNAME.Viewer"]
+    },
+    {
+      "name": "Approver",
+      "description": "Approve or Reject Purchase Orders",
+      "scope-references": ["$XSAPPNAME.Viewer", "$XSAPPNAME.Approver"]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "SmartPO_Viewer",
+      "description": "Smart PO Viewers",
+      "role-template-references": ["$XSAPPNAME.Viewer"]
+    },
+    {
+      "name": "SmartPO_Approver",
+      "description": "Smart PO Approvers",
+      "role-template-references": ["$XSAPPNAME.Approver"]
+    }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://*.cfapps.us10.hana.ondemand.com/**",
+      "https://*.us10.hana.ondemand.com/**"
+    ]
+  }
+}

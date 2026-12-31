@@ -1,0 +1,179 @@
+_schema-version: "3.3.0"
+ID: smart-po
+version: 1.0.0
+description: Smart PO Approval Application
+
+parameters:
+  enable-parallel-deployments: true
+  deploy_mode: html5-repo
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm install
+        - npx cds build --production
+        - "node -e \"require('fs').rmSync('gen/db/smartpo.sqlite', { force: true })\""
+
+modules:
+  - name: smart-po-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: smart-po-db
+      - name: smart-po-auth
+      - name: smart-po-destination
+      - name: smart-po-connectivity
+
+  - name: smart-po-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: smart-po-db
+
+  - name: smart-po-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: smart-po-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - name: comsmartpopurchaseorderspoc
+          artifacts:
+            - comsmartpopurchaseorderspoc.zip
+          target-path: resources/
+
+  - name: comsmartpopurchaseorderspoc
+    type: html5
+    path: app/poc
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: smart-po-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: smart-po-destination
+        parameters:
+          content-target: true
+      - name: smart-po-repo-host
+        parameters:
+          service-key:
+            name: smart-po-repo-host-key
+      - name: smart-po-auth
+        parameters:
+          service-key:
+            name: smart-po-auth-key
+      - name: srv-api
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: smart-po-repo-host
+              ServiceInstanceName: smart-po-repo-host
+              ServiceKeyName: smart-po-repo-host-key
+              sap.cloud.service: smart-po
+            - Name: smart-po-auth
+              Authentication: OAuth2UserTokenExchange
+              ServiceInstanceName: smart-po-auth
+              ServiceKeyName: smart-po-auth-key
+              sap.cloud.service: smart-po
+            - Name: srv-api
+              URL: ~{srv-api/srv-url}
+              Authentication: OAuth2UserTokenExchange
+              TokenServiceInstanceName: smart-po-auth
+              TokenServiceKeyName: smart-po-auth-key
+              ForwardAuthToken: true
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+
+  - name: smart-po-approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: smart-po-html5-runtime
+      - name: smart-po-auth
+      - name: smart-po-destination
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+
+resources:
+  - name: smart-po-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: smart-po-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+
+  - name: smart-po-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+            existing_destinations_policy: update
+
+  - name: smart-po-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: smart-po-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  - name: smart-po-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime

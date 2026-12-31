@@ -3,7 +3,7 @@ sap.ui.define(
     function (Component) {
         "use strict";
 
-        return Component.extend("purchaseorders.Component", {
+        return Component.extend("com.smartpo.purchaseorders.poc.Component", {
             metadata: {
                 manifest: "json"
             }

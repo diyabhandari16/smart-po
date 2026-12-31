@@ -8,6 +8,11 @@ gen/
 default-*.json
 *.sqlite
 
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
 # MTA
 mta_archives/
 *_mta_build_tmp
@@ -18,3 +23,5 @@ mta_archives/
 
 # @cap-js/cds-typer
 @cds-models
+# auto generated wildcard
+db/.env

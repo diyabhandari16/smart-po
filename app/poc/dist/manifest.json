@@ -1,0 +1,188 @@
+{
+	"_version": "1.90.0",
+	"sap.app": {
+		"id": "com.smartpo.purchaseorders.poc",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				""
+			]
+		},
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"dataSources": {
+			"mainService": {
+				"uri": "/odata/v4/po/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"odataVersion": "4.0"
+				}
+			}
+		},
+		"crossNavigation": {
+			"inbounds": {
+				"PurchaseOrder-approve": {
+					"semanticObject": "PurchaseOrder",
+					"action": "approve",
+					"title": "{{appTitle}}",
+					"subTitle": "{{appDescription}}",
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					}
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": false,
+		"dependencies": {
+			"minUI5Version": "1.154.1",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.fe.templates": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.smartpo.purchaseorders.poc.i18n.i18n",
+					"supportedLocales": [
+						""
+					]
+				}
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true
+				}
+			},
+			"@i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"uri": "i18n/i18n.properties",
+				"settings": {
+					"supportedLocales": [
+						""
+					]
+				}
+			}
+		},
+		"resources": {
+			"css": []
+		},
+		"routing": {
+			"config": {},
+			"routes": [
+				{
+					"pattern": ":?query:",
+					"name": "PurchaseOrdersList",
+					"target": "PurchaseOrdersList"
+				},
+				{
+					"pattern": "PurchaseOrders({key}):?query:",
+					"name": "PurchaseOrdersObjectPage",
+					"target": "PurchaseOrdersObjectPage"
+				},
+				{
+					"pattern": "PurchaseOrders({key})/_PurchaseOrderItem({key2}):?query:",
+					"name": "PurchaseOrderItemObjectPage",
+					"target": "PurchaseOrderItemObjectPage"
+				}
+			],
+			"targets": {
+				"PurchaseOrdersList": {
+					"type": "Component",
+					"id": "PurchaseOrdersList",
+					"name": "sap.fe.templates.ListReport",
+					"options": {
+						"settings": {
+							"contextPath": "/PurchaseOrders",
+							"variantManagement": "Page",
+							"initialLoad": "Enabled",
+							"navigation": {
+								"PurchaseOrders": {
+									"detail": {
+										"route": "PurchaseOrdersObjectPage"
+									}
+								}
+							},
+							"controlConfiguration": {
+								"@com.sap.vocabularies.UI.v1.LineItem": {
+									"tableSettings": {
+										"type": "ResponsiveTable"
+									}
+								}
+							}
+						}
+					}
+				},
+				"PurchaseOrdersObjectPage": {
+					"type": "Component",
+					"id": "PurchaseOrdersObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"editableHeaderContent": false,
+							"contextPath": "/PurchaseOrders",
+							"navigation": {
+								"_PurchaseOrderItem": {
+									"detail": {
+										"route": "PurchaseOrderItemObjectPage"
+									}
+								}
+							}
+						}
+					}
+				},
+				"PurchaseOrderItemObjectPage": {
+					"type": "Component",
+					"id": "PurchaseOrderItemObjectPage",
+					"name": "sap.fe.templates.ObjectPage",
+					"options": {
+						"settings": {
+							"editableHeaderContent": false,
+							"contextPath": "/PurchaseOrders/_PurchaseOrderItem"
+						}
+					}
+				}
+			}
+		},
+		"flexBundle": false
+	},
+	"sap.fiori": {
+		"registrationIds": [],
+		"archeType": "transactional"
+	},
+	"sap.fe": {
+		"app": {
+			"enableLazyLoading": true
+		}
+	},
+	"sap.cloud": {
+		"public": true,
+		"service": "smart-po"
+	}
+}
